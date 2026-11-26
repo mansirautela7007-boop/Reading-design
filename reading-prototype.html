@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reading Comprehension Template</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Lexend:wght@300;400;500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Lexend:wght@300;400;500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
 <style>
 /* Layout: one quiet reading column, sticky top bar, reading toolbar, bottom action bar.
    Content sizes are in rem so the A− / A+ buttons scale every page. */
@@ -74,7 +74,7 @@ h1{font-family:var(--f-title);font-weight:600;font-size:2.125rem;line-height:1.1
 .opt:hover:not(:disabled){border-color:var(--muted)}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
 .opt.right{border-color:var(--good);background:var(--good-soft)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.75}
+.opt.wrong{}  /* wrong picks look like any other option: no red */
 .opt:disabled{cursor:default}
 .opt .n{width:1.6rem;height:1.6rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;flex:0 0 auto}
 .opt.set .n{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -94,6 +94,11 @@ body.story .col{max-width:none;padding-left:max(20px,min(160px,8vw));padding-rig
 @media (min-width:1200px){ body.story .col{padding-left:160px;padding-right:160px} }
 @media (min-width:760px){ #passage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3rem} }
 .w.lk{background:var(--mark);color:var(--mark-ink)}
+.para.phl{background:#FFF4C2;border-radius:8px;box-shadow:0 0 0 8px #FFF4C2}
+/* Question header with timer */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timer{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.timer.stopped{background:var(--good-soft);color:var(--good)}
 
 /* Split screen: story on the left (scrolls on its own), question on the right */
 body.splitmode main .col{padding-block:20px 104px}
@@ -125,7 +130,7 @@ body.splitmode main .col{padding-block:20px 104px}
 /* Radio-style options */
 .opt .radio{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid var(--muted);flex:0 0 auto;display:grid;place-items:center}
 .opt.right .radio{border-color:var(--good)} .opt.right .radio::after{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--good)}
-.opt.wrong .radio{border-color:var(--bad)}
+/* (no red radio on wrong picks) */
 .sec{display:flex;flex-direction:column;gap:1rem}
 .para{margin:0;font-size:1.1875rem;line-height:var(--rl,1.9)}
 .alt .para{font-family:var(--f-alt)}
@@ -190,25 +195,99 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .list div span:last-child{color:var(--muted)}
 @media (max-width:440px){ .step{display:none} .top .col{justify-content:space-between} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Theme: navy frame, notch title, white cards ===== */
+:root{--navy:#161D4F;--navy-2:#232C66;--dot:#F0643C;--bg:#F3F4F7;--accent:#232C66;--accent-soft:#E8EAF6;--line:#E3E5EC;
+  --f-title:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+body{background:var(--navy);padding:28px 20px 16px}
+.stage{position:relative;background:var(--bg);border-radius:36px;min-height:calc(100dvh - 44px);display:flex;flex-direction:column}
+.notch{position:absolute;top:-28px;left:50%;transform:translateX(-50%);z-index:7;background:var(--navy);color:#fff;
+  border-radius:0 0 32px 32px;padding:4px 56px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.notch::before,.notch::after{content:"";position:absolute;top:28px;width:32px;height:32px;background:radial-gradient(circle at 0 100%,transparent 31px,var(--navy) 32px)}
+.notch::before{left:-30px;background:radial-gradient(circle at 0 100%,transparent 31px,var(--navy) 32px)}
+.notch::after{right:-30px;background:radial-gradient(circle at 100% 100%,transparent 31px,var(--navy) 32px)}
+.notch .nk{font-size:13px;color:rgba(255,255,255,.6)}
+.notch .nt{display:flex;align-items:center;gap:10px}
+.notch .nico{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.notch b{font-family:var(--f-title);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.top{position:static;background:none}
+.top .col{height:auto;padding-top:24px;gap:10px;align-items:center}
+body .top .col,body.story .top .col{padding-left:32px;padding-right:32px}
+.icon.back{width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 6px 16px -8px rgba(22,29,79,.6)}
+.icon.back:hover{background:var(--navy-2)}
+.fsgroup{background:var(--surface)}
+#voBtn{background:var(--surface);border:1.5px solid var(--line);border-radius:50%}
+/* timer: navy circle with a dashed ring */
+.timer{width:76px;height:76px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;margin-left:6px;
+  outline:2px dashed rgba(22,29,79,.3);outline-offset:5px;font-family:var(--f-title)}
+.timer #qtime{font-size:19px;font-weight:700;line-height:1.1}
+.timer small{font-size:9.5px;letter-spacing:.12em;color:rgba(255,255,255,.7);font-weight:600}
+.timer.stopped{background:var(--good);color:#fff;outline-color:rgba(29,138,87,.35)}
+.ptitle{width:100%;max-width:none;padding:4px 40px 0!important}
+.eyebrow{margin:0;font-size:13px;color:var(--muted);letter-spacing:.04em;font-weight:500}
+.ptitle h1{font-family:var(--f-title);font-weight:800;font-size:1.75rem;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+main .col,body.story main .col{flex:1;min-height:0;max-width:none;padding:18px 40px 110px!important}
+/* cards */
+.card{background:var(--surface);border-radius:28px;padding:22px 32px 28px;box-shadow:0 1px 2px rgba(22,29,79,.04);display:flex;flex-direction:column;gap:1rem}
+.chead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--f-title);font-weight:700;font-size:13px;letter-spacing:.06em}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.cmeta{font-size:14px;color:var(--muted)}
+.opt{background:#F7F8FB}
+.q{font-family:var(--f-title);font-weight:700;font-size:1.375rem;letter-spacing:-.01em}
+/* split: two cards */
+body.splitmode main .col{padding-bottom:104px!important}
+.split{flex:1;height:auto;min-height:420px;gap:24px;grid-template-rows:minmax(0,1fr)}
+.pane-l{flex:1;border-right:0}
+.pcard{min-height:0;padding-right:16px;padding-left:22px}
+.pane-scroll{padding-left:10px}
+.pane-r{padding:22px 32px 28px;overflow-y:auto}
+/* bottom bar: step pills left, Next right */
+.bar{left:20px;right:20px;bottom:16px;background:linear-gradient(to top,var(--bg) 75%,transparent);border-radius:0 0 36px 36px}
+.bar .col{max-width:none;padding:16px 20px 16px!important;gap:12px}
+.steps{display:flex;align-items:center;gap:6px;background:var(--navy);border-radius:999px;padding:6px}
+.steps span{min-width:30px;height:30px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
+.steps span.done{color:#fff;background:rgba(255,255,255,.22)}
+.steps span.on{background:#fff;color:var(--navy);padding:0 14px 0 3px}
+.steps span.on i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px}
+.go{background:var(--navy);height:56px;border-radius:28px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-title);font-weight:700;box-shadow:0 8px 20px -10px rgba(22,29,79,.7)}
+.go:hover:not(:disabled){background:var(--navy-2)}
+.go:disabled{box-shadow:none}
+@media (min-width:760px){ body.splitmode .stage{height:calc(100dvh - 44px)} }
+@media (max-width:759px){
+  body{padding:24px 8px 8px} .stage{border-radius:24px}
+  .notch{padding:4px 28px 12px} .notch b{font-size:16px}
+  body .top .col,body.story .top .col{padding-left:16px;padding-right:16px}
+  .ptitle{padding:4px 16px 0!important} main .col,body.story main .col{padding:14px 16px 100px!important}
+  .card,.pane-r{padding:18px 18px 22px} .steps span:not(.on){display:none}
+  .icon.back{width:48px;height:48px} .timer{width:64px;height:64px}
+  .bar{left:8px;right:8px;bottom:8px}
+  .split{grid-template-rows:auto}
+}
 </style>
 </head>
 <body>
 
+<div class="stage">
+<div class="notch" aria-hidden="true"><span class="nk" id="nk"></span><span class="nt"><span class="nico"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b id="nt"></b></span></div>
 <header class="top">
   <div class="col">
-    <button class="icon" id="backBtn" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="step" id="step"></div>
+    <button class="icon back" id="backBtn" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="spacer"></div>
     <div class="fsgroup" role="group" aria-label="Text size">
       <button class="fs" data-act="fs" data-v="-1" id="fsDown" aria-label="Smaller text">A−</button>
       <button class="fs" data-act="fs" data-v="1" id="fsUp" aria-label="Bigger text">A+</button>
     </div>
-    <span class="sep"></span>
     <button class="icon" id="voBtn" data-act="vo-toggle" aria-label="Voice-over on" aria-pressed="true"></button>
+    <div id="tslot"></div>
   </div>
 </header>
 <div class="rbar" id="rbar" hidden><div class="col" id="rbarIn"></div></div>
+<div class="col ptitle"><p class="eyebrow" id="eyebrow"></p><h1 id="ptitle"></h1></div>
 <main><div class="col" id="view"></div></main>
-<div class="bar"><div class="col" id="bar"></div></div>
+</div>
+<div class="bar"><div class="col"><div class="steps" id="steps"></div><div class="spacer"></div><div id="bar"></div></div></div>
 <div id="sheet"></div>
 <div id="pop" hidden role="dialog" aria-label="Word meaning"></div>
 
@@ -222,7 +301,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 "word-studied":"Studied. Looked at carefully. For example: She studied the map.",
 "word-harvesting":"Harvesting. Collecting and saving something to use later. For example: We are harvesting rainwater.",
 "word-monsoon":"Monsoon. The season of heavy rain in India. For example: The monsoon starts in June.",
-"read":"Today's story is called [[slnc 300]] The Water Drum. Tap any word to hear it. Tap a word with a dashed line to see what it means. Press Read aloud and read the story out loud.",
+"read":"Today's story is called [[slnc 300]] The Water Drum. Tap any word to hear it. Tap a word with a dashed line to see what it means. When you are ready, press Next.",
 "ra-done":"Great reading! Press Questions when you are ready.",
 "quiz-0":"Question one. Where did Meera's mother get water in summer? A. From the hand pump. B. From the river. C. From the school tap.",
 "quiz-1":"Question two. Why did Meera's mother smile when she passed the school? A. She liked the colour of the drum. B. Meera's idea made water easier to get. C. She was on her way to the river.",
@@ -234,10 +313,10 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 "seqitem-3":"Meera drew a plan for Mister Das.",
 "q-right1":"Correct! Well done.",
 "q-right2":"Correct. You found it in the story.",
-"q-wrong":"Not quite. Try again, or look back at the story.",
+"fb-try":"Try again.",
+"fb-para":"Check the paragraph.",
+"fb-lines":"Check the exact lines.",
 "seq-right":"Correct! That is the right order.",
-"seq-wrong":"Not quite. Try the order again.",
-"look":"Read the highlighted line. It will help you answer.",
 "summary":"Which sentence tells what the whole story is about? A. Meera's mother carries a steel pot, and Ravi's uncle has a shop. B. Meera sees rainwater going to waste, plans a way to collect it, and her class builds it together. C. Mister Das teaches the class about the monsoon and the river.",
 "sum-right":"Yes! It tells the problem, the idea, and what happened.",
 "sum-why-0":"Those are small details. A summary tells the main events.",
@@ -391,14 +470,42 @@ function sayWord(text){
   if(MAN.has(k)) playFile(k,spd(k)); else tts(text,.85);
 }
 
-// Look back: highlight the sentence with the answer in the story pane and scroll to it
-function showLook(){
-  const q=QUESTIONS[st.q], p=P.paras[q.ref], at=p.plain.indexOf(q.quote), pane=$("pane"); if(at<0||!pane) return;
+/* Wrong-answer feedback, step by step:
+   1st wrong: Try again. 2nd: Check the paragraph (paragraph highlighted). 3rd and later: Check the exact lines (sentence highlighted). */
+const FEEDBACK=[{text:"Try again.",vo:"fb-try"},{text:"Check the paragraph.",vo:"fb-para"},{text:"Check the exact lines.",vo:"fb-lines"}];
+function hintLevel(){ const a=st.qa[st.q]; if(!a||a.correct) return 0; return Math.min(3,a.tries); }
+function applyHint(scroll){
+  document.querySelectorAll("#passage .phl").forEach(e=>e.classList.remove("phl"));
   document.querySelectorAll("#passage .w.lk").forEach(w=>w.classList.remove("lk"));
-  const ws=document.querySelectorAll(`#p${q.ref} .w`); let first=null;
-  p.offs.forEach((o,k)=>{ if(o>=at&&o<at+q.quote.length&&ws[k]){ ws[k].classList.add("lk"); first=first||ws[k]; } });
-  if(first) pane.scrollTo({top:first.offsetTop-pane.offsetTop-pane.clientHeight/3,behavior:"smooth"});
+  if(STEPS[st.s].id!=="quiz") return;
+  const lv=hintLevel(); if(lv<2) return;
+  const q=QUESTIONS[st.q], p=P.paras[q.ref], pEl=$("p"+q.ref), pane=$("pane"); if(!pEl||!pane) return;
+  let target=pEl;
+  if(lv===2) pEl.classList.add("phl");
+  else { const at=p.plain.indexOf(q.quote), ws=pEl.querySelectorAll(".w"); let first=null;
+    p.offs.forEach((o,k)=>{ if(at>=0&&o>=at&&o<at+q.quote.length&&ws[k]){ ws[k].classList.add("lk"); first=first||ws[k]; } }); target=first||pEl; }
+  if(scroll){ const r=target.getBoundingClientRect(), pr=pane.getBoundingClientRect();
+    pane.scrollTo({top:pane.scrollTop+(r.top-pr.top)-pane.clientHeight/3,behavior:"smooth"}); }
 }
+
+/* Timer for every question: runs while the question is on screen, stops when it is answered correctly */
+const TM={}; let tmKey=null;
+function timerKey(){ const id=STEPS[st.s].id; return id==="quiz"?"q"+st.q:id==="summary"?"sum":null; }
+function elapsed(k){ const t=TM[k]; return t?t.acc+(t.since?Date.now()-t.since:0):0; }
+const fmt=ms=>{ const s=Math.floor(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+function timerSwitch(){
+  const k=timerKey();
+  if(k!==tmKey){
+    const old=TM[tmKey]; if(old&&old.since){ old.acc+=Date.now()-old.since; old.since=null; }
+    tmKey=k; if(k){ const t=TM[k]||(TM[k]={acc:0,since:null,done:false}); if(!t.done) t.since=Date.now(); }
+  }
+  paintTimer();
+}
+function timerStop(){ const t=TM[tmKey]; if(t&&!t.done){ if(t.since) t.acc+=Date.now()-t.since; t.since=null; t.done=true; } paintTimer(); }
+const CLOCK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M10 2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function timerHTML(){ const k=timerKey(), t=TM[k]; if(!k) return ""; return `<span class="timer ${t&&t.done?"stopped":""}" id="qtimer" aria-label="Time on this question"><span id="qtime">${fmt(elapsed(k))}</span><small id="qtl">${t&&t.done?"DONE":"TIME"}</small></span>`; }
+function paintTimer(){ const el=$("qtimer"), tx=$("qtime"); if(!el||!tmKey) return; tx.textContent=fmt(elapsed(tmKey)); const d=!!(TM[tmKey]&&TM[tmKey].done); el.classList.toggle("stopped",d); $("qtl").textContent=d?"DONE":"TIME"; }
+setInterval(paintTimer,500);
 // Soft fade at the top/bottom of the story pane while there is more text to scroll to
 function syncThumb(){
   const el=$("pane"), tr=$("track"), th=$("thumb"); if(!el||!tr||!th) return;
@@ -421,7 +528,7 @@ function fadeEdges(el){
   el.classList.toggle("fade-top",el.scrollTop>4);
   el.classList.toggle("fade-bottom",el.scrollTop+el.clientHeight<el.scrollHeight-4);
 }
-function screenVO(){ vo(screenKey()); }
+function screenVO(){ const id=STEPS[st.s].id; if(id==="quiz"||id==="summary") return; vo(screenKey()); }
 function screenKey(){ const id=STEPS[st.s].id;
   return id==="quiz"?`quiz-${st.q}`:id==="done"?`done-${starCount()}`:id; }
 const qh=(text,key,cls="")=>`<div class="qrow"><p class="q ${cls}">${text}</p><button class="mini" data-act="replay" data-k="${key}" aria-label="Hear it">${I.spk}</button></div>`;
@@ -510,52 +617,44 @@ function passageHTML(two){
   return h+`</div>`;
 }
 const UP='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function splitHTML(right){
+function splitHTML(right,tag,meta){
   return `<div class="split">
-    <div class="pane-l"><div class="pane-scroll" id="pane"><h2>${P.title}</h2>${passageHTML(false)}</div>
-      <div class="pane-nav"><div class="track" id="track" aria-hidden="true"><div class="thumb" id="thumb"></div></div><button data-act="pane" data-v="-1" aria-label="Scroll the story up">${UP}</button><button data-act="pane" data-v="1" aria-label="Scroll the story down" style="transform:rotate(180deg)">${UP}</button></div></div>
-    <div class="pane-r">${right}</div></div>`;
+    <section class="card pcard"><div class="chead"><span class="tag">PASSAGE</span><span class="cmeta">${ALLNW.length} words</span></div>
+    <div class="pane-l"><div class="pane-scroll" id="pane">${passageHTML(false)}</div>
+      <div class="pane-nav"><div class="track" id="track" aria-hidden="true"><div class="thumb" id="thumb"></div></div><button data-act="pane" data-v="-1" aria-label="Scroll the story up">${UP}</button><button data-act="pane" data-v="1" aria-label="Scroll the story down" style="transform:rotate(180deg)">${UP}</button></div></div></section>
+    <section class="card pane-r"><div class="chead"><span class="tag">${tag}</span><span class="cmeta">${meta}</span></div>${right}</section></div>`;
 }
 const radio='<span class="radio" aria-hidden="true"></span>';
+const card=(tag,meta,body,cls="")=>`<section class="card ${cls}"><div class="chead"><span class="tag">${tag}</span>${meta?`<span class="cmeta">${meta}</span>`:""}</div>${body}</section>`;
 const V={
-read:()=>{
-  let h=`<h1 style="font-size:1.75rem">${P.title}</h1>`+passageHTML(true);
-  const r=st.ra;
-  if(r&&r.done){ const ok=r.marks.filter(x=>x==="ok").length;
-    h+=`<p class="ra good">You read ${ok} of ${ALLNW.length} words clearly. <button class="link" data-act="ra-reset">Read again</button></p>`; }
-  else if(r&&r.pos>0&&!st.listening) h+=`<p class="ra small">Paused at word ${r.pos+1}. Press Resume to carry on. <button class="link" data-act="ra-reset">Start over</button></p>`;
-  else if(!r) h+=`<p class="small">Tap any word to hear it. Tap a word with a dashed line to see what it means. Press Read aloud and read out loud. Words turn green as you say them.</p>`;
-  return h;
-},
+read:()=>card("PASSAGE",`${ALLNW.length} words · tap any word to hear it, tap a dashed word for its meaning`,passageHTML(true)),
 quiz:()=>{
   const q=QUESTIONS[st.q],a=st.qa[st.q]||{tries:0,wrong:[]};
-  let h=`<p class="small">Question ${st.q+1} of ${QUESTIONS.length} · ${q.skill}</p>${qh(q.q,`quiz-${st.q}`)}`;
+  let h=qh(q.q,`quiz-${st.q}`);
   if(q.type==="mcq") h+=`<div class="opts">${q.o.map((o,j)=>{const c=a.correct&&j===q.a?"right":a.wrong.includes(j)?"wrong":"";
-      return `<button class="opt ${c}" data-act="ans" data-i="${j}" ${a.correct||a.wrong.includes(j)?"disabled":""}>${radio}${o}</button>`}).join("")}</div>`;
+      return `<button class="opt ${c}" data-act="ans" data-i="${j}" ${a.correct?"disabled":""}>${radio}${o}</button>`}).join("")}</div>`;
   else h+=`<div class="opts">${q.items.map((t,j)=>{const pos=a.correct?q.order.indexOf(j):st.seq.indexOf(j);
       return `<button class="opt ${pos>-1?"set":""} ${a.correct?"right":""}" data-act="seq" data-i="${j}" ${a.correct?"disabled":""}><span class="n">${pos>-1?pos+1:""}</span>${t}</button>`}).join("")}</div>`;
   if(a.correct) h+=`<p class="note good">${a.tries===1?"Correct on the first try.":"Correct. You found it in the text."}</p>`;
-  else if(a.tries>0) h+=`<p class="note bad">Not quite. <button class="link" data-act="look">Show me where to look</button></p>`;
-  return splitHTML(h);
+  else if(a.tries>0) h+=`<p class="note bad">${FEEDBACK[hintLevel()-1].text}</p>`;
+  return splitHTML(h,"QUESTION",`${st.q+1} of ${QUESTIONS.length} · ${q.skill}`);
 },
-summary:()=>splitHTML(`<p class="small">Sum it up</p>${qh("Which sentence tells what the whole story is about?","summary")}
+summary:()=>splitHTML(`${qh("Which sentence tells what the whole story is about?","summary")}
   <div class="opts">${SUMMARY.o.map((o,j)=>{const ok=st.sum===SUMMARY.a; let c=""; if(ok&&j===SUMMARY.a)c="right"; else if(st.wrongSum.includes(j))c="wrong";
     return `<button class="opt ${c}" data-act="sum" data-i="${j}" ${ok||c?"disabled":""}>${radio}${o}</button>`}).join("")}</div>
-  ${st.sum===SUMMARY.a?`<p class="note good">Yes. It tells the problem, the idea and what happened.</p>`:st.sum!==null?`<p class="note bad">${SUMMARY.why[st.sum]}</p>`:""}`),
-reflect:()=>`<div style="display:flex;flex-direction:column;gap:10px">
-    <label for="refl" class="q">Where have you seen water go to waste near you?</label>
-    <textarea id="refl" placeholder="Near my home, water is wasted when…">${esc(st.refl)}</textarea><p class="small">Optional</p></div>`,
-done:()=>{ const n=starCount(), r=st.ra, ok=r?r.marks.filter(x=>x==="ok").length:0;
-  return `<div style="padding-top:5vh;display:flex;flex-direction:column;gap:6px">
-    <p class="small">You finished ${P.title}</p>
+  ${st.sum===SUMMARY.a?`<p class="note good">Yes. It tells the problem, the idea and what happened.</p>`:st.sum!==null?`<p class="note bad">${SUMMARY.why[st.sum]}</p>`:""}`,"SUM IT UP","Pick the best summary"),
+reflect:()=>card("THINK BACK","Optional",`<label for="refl" class="q">Where have you seen water go to waste near you?</label>
+    <textarea id="refl" placeholder="Near my home, water is wasted when…">${esc(st.refl)}</textarea>`),
+done:()=>{ const n=starCount();
+  return card("RESULTS",`You finished ${P.title}`,`<div style="display:flex;flex-direction:column;gap:6px">
     <div class="score">${n}<span style="font-size:1.75rem;color:var(--muted)"> / ${MAX}</span></div><p class="sub">stars for first-try answers</p></div>
-  <div class="list">${QUESTIONS.map((q,i)=>{const a=st.qa[i];return `<div><span>${q.skill}</span><span>${!a?"Not tried":a.tries===1?"First try":"With help"}</span></div>`}).join("")}
-    <div><span>Reading aloud</span><span>${r&&r.pos>0?`${ok} of ${ALLNW.length} words clear`:"Not tried"}</span></div></div>`;
+  <div class="list">${QUESTIONS.map((q,i)=>{const a=st.qa[i];return `<div><span>${q.skill}</span><span>${!a?"Not tried":a.tries===1?"First try":"With help"} · ${fmt(elapsed("q"+i))}</span></div>`}).join("")}
+    <div><span>Sum it up</span><span>${st.sum===SUMMARY.a?(st.sumTries===1?"First try":"With help"):"Not tried"} · ${fmt(elapsed("sum"))}</span></div></div>`);
 }
 };
 
 function paintRbar(){
-  const on=STEPS[st.s].id==="read"; $("rbar").hidden=!on; if(!on) return;
+  $("rbar").hidden=true; return;   // read-aloud removed
   const r=st.ra;
   $("rbarIn").innerHTML=`
     <button class="pill ${st.listening?"rec":""}" data-act="mic" aria-label="${st.listening?"Pause reading aloud":"Read aloud"}">${st.listening?'<span class="dot"></span>':I.mic}<span class="lbl">${st.listening?"Pause":(r&&r.pos>0&&!r.done?"Resume reading aloud":"Read aloud")}</span></button>`;
@@ -567,7 +666,7 @@ function paintHeader(){
   document.documentElement.style.fontSize=(16*FS[st.fs])+"px";
 }
 function barHTML(){
-  const id=STEPS[st.s].id, go=(t,dis,act="next")=>`<button class="go" data-act="${act}" ${dis?"disabled":""}>${t}</button>`;
+  const id=STEPS[st.s].id, go=(t,dis,act="next")=>`<button class="go" data-act="${act}" ${dis?"disabled":""}>${t}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   if(id==="read") return go("Next");
   if(id==="quiz"){ const a=st.qa[st.q]; return go("Next",!(a&&a.correct),"qnext"); }
   if(id==="summary") return go("Next",st.sum!==SUMMARY.a);
@@ -580,7 +679,13 @@ function render(keepMic){
   const step=STEPS[st.s];
   $("view").innerHTML=V[step.id]();
   $("bar").innerHTML=barHTML();
-  $("step").textContent="";
+  const PT={read:["Reading comprehension · Story","Read the story"],quiz:["After reading · Questions",`Question ${st.q+1}: ${QUESTIONS[st.q].skill}`],
+    summary:["After reading","Sum it up"],reflect:["After reading","Think back"],done:["All done","Well done!"]}[step.id];
+  $("eyebrow").textContent=PT[0]; $("ptitle").textContent=PT[1];
+  $("nk").textContent=`Reading · ${ALLNW.length} words`; $("nt").textContent=P.title;
+  const SL=["Story","Questions","Sum it up","Think back","Finish"];
+  $("steps").innerHTML=SL.map((l,i)=>i===st.s?`<span class="on"><i>${i+1}</i>${l}</span>`:`<span class="${i<st.s?"done":""}">${i+1}</span>`).join("");
+  $("tslot").innerHTML=timerHTML();
   $("backBtn").style.visibility= st.s===0||step.id==="done"?"hidden":"visible";
   let p=st.s/(STEPS.length-1);
   if(step.id==="quiz") p=(st.s+(st.q+(st.qa[st.q]&&st.qa[st.q].correct?1:0))/QUESTIONS.length)/(STEPS.length-1);
@@ -594,7 +699,7 @@ function render(keepMic){
   document.body.classList.toggle("t-cream",step.id==="read"&&st.tint==="cream");
   document.body.classList.toggle("t-blue",step.id==="read"&&st.tint==="blue");
   const rf=$("refl"); if(rf) rf.addEventListener("input",e=>st.refl=e.target.value);
-  paintHeader(); paintRbar(); if(step.id==="read") paintRA(); renderSheet();
+  paintHeader(); paintRbar(); renderSheet(); timerSwitch(); applyHint(false);
   const key=screenKey();
   if(key!==lastScreen){ lastScreen=key; setTimeout(screenVO,150); }   // each new page plays its voice-over once
 }
@@ -627,7 +732,7 @@ document.addEventListener("click",e=>{
     case "fs": { const y=scrollY/Math.max(1,document.body.scrollHeight); st.fs=Math.max(0,Math.min(FS.length-1,st.fs+(+v)));
       try{ localStorage.setItem("fs",st.fs); }catch(_){} paintHeader(); placePop(); scrollTo(0,y*document.body.scrollHeight); break; }
     case "vo-toggle": st.voOn=!st.voOn; try{ localStorage.setItem("vo",st.voOn?"on":"off"); }catch(_){}
-      paintHeader(); if(st.voOn) vo(screenKey()); else stopAll(); break;
+      paintHeader(); if(st.voOn) screenVO(); else stopAll(); break;
     case "replay": if(t.classList.contains("playing")){ stopAll(); break; } pendingVO=null; vo(t.dataset.k,true); break;
     case "next": st.s++; render(); scrollTo(0,0); break;
     case "close": st.sheet=null; renderSheet(); break;
@@ -637,17 +742,20 @@ document.addEventListener("click",e=>{
     case "wide": st.wide=v==="1"; keep(); break;
     case "tint": st.tint=v; keep(); break;
     case "hion": st.hiOn=!st.hiOn; keep(); break;
-    case "ans": { const q=QUESTIONS[st.q],x=st.qa[st.q]||{tries:0,wrong:[]}; x.tries++; if(i===q.a) x.correct=true; else x.wrong.push(i); st.qa[st.q]=x; keep();
-      vo(i===q.a?(x.tries===1?"q-right1":"q-right2"):"q-wrong"); break; }
+    case "ans": { const q=QUESTIONS[st.q],x=st.qa[st.q]||{tries:0,wrong:[]}; if(x.correct) break; x.tries++;
+      if(i===q.a){ x.correct=true; timerStop(); } else if(!x.wrong.includes(i)) x.wrong.push(i);   // wrong options stay red but can be picked again
+      st.qa[st.q]=x; keep();
+      if(x.correct) vo(x.tries===1?"q-right1":"q-right2"); else { vo(FEEDBACK[hintLevel()-1].vo); applyHint(true); }
+      break; }
     case "seq": { const q=QUESTIONS[st.q]; const k=st.seq.indexOf(i); if(k>-1) st.seq.splice(k,1); else st.seq.push(i);
       if(st.seq.length===q.items.length){ const x=st.qa[st.q]||{tries:0,wrong:[]}; x.tries++; x.correct=st.seq.every((vv,kk)=>vv===q.order[kk]); st.qa[st.q]=x; if(!x.correct) st.seq=[];
-        keep(); vo(x.correct?"seq-right":"seq-wrong"); break; }
+        if(x.correct) timerStop();
+        keep(); if(x.correct) vo("seq-right"); else { vo(FEEDBACK[hintLevel()-1].vo); applyHint(true); } break; }
       keep(); vo(`seqitem-${i}`,true); break; }
-    case "look": showLook(); vo("look"); break;
     case "pane": { const pn=$("pane"); if(pn) pn.scrollBy({top:(+v)*pn.clientHeight*0.6,behavior:"smooth"}); break; }
     case "qnext": st.seq=[]; if(st.q<QUESTIONS.length-1) st.q++; else st.s++; render(); scrollTo(0,0); break;
-    case "sum": st.sumTries++; st.sum=i; if(i!==SUMMARY.a) st.wrongSum.push(i); keep(); vo(i===SUMMARY.a?"sum-right":`sum-why-${i}`); break;
-    case "restart": Object.assign(st,{s:0,pred:null,flipped:new Set(),hiOn:false,q:0,qa:{},seq:[],sum:null,sumTries:0,wrongSum:[],refl:"",sheet:null,ra:null,paneY:0}); lastScreen=null; render(); scrollTo(0,0); break;
+    case "sum": if(st.sum===SUMMARY.a) break; st.sumTries++; st.sum=i; if(i!==SUMMARY.a) st.wrongSum.push(i); else timerStop(); keep(); vo(i===SUMMARY.a?"sum-right":`sum-why-${i}`); break;
+    case "restart": Object.assign(st,{s:0,pred:null,flipped:new Set(),hiOn:false,q:0,qa:{},seq:[],sum:null,sumTries:0,wrongSum:[],refl:"",sheet:null,ra:null,paneY:0}); Object.keys(TM).forEach(k=>delete TM[k]); tmKey=null; lastScreen=null; render(); scrollTo(0,0); break;
   }
 });
 $("backBtn").addEventListener("click",()=>{

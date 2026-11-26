@@ -6,22 +6,23 @@ A working prototype of a reading comprehension lesson for Grades 1–6. It shows
 
 ## Run it
 
-The prototype must be served from `localhost`. Opening the HTML file directly will not work, because the microphone (Read along) and the audio files need a local server.
+The prototype must be served from `localhost`. Opening the HTML file directly will not work, because the audio files need a local server.
 
 ```bash
 cd "Reading design"
 python3 -m http.server 8000
 ```
 
-Then open **http://localhost:8000/** in **Chrome** or **Edge** and allow the microphone when asked.
+Then open **http://localhost:8000/** in Chrome, Edge or Safari.
 
-| Browser | What works |
-|---|---|
-| Chrome / Edge | Everything, including Read along |
-| Safari | Everything except Read along (speech recognition is unreliable) |
-| Firefox | Everything except Read along (no speech recognition) |
 
 Browsers block sound until the learner taps once, so the story page's spoken instructions may stay silent on first load. Everything after the first tap is spoken.
+
+---
+
+## Look
+
+Navy frame around a light grey page. A navy tab at the top centre shows the story title. A round navy back button sits top left. Text size, voice-over and a round timer sit top right. Each page has a small label line and a large title. Content sits in white cards, each starting with a navy label pill (PASSAGE, QUESTION, SUM IT UP, THINK BACK, RESULTS). Step pills sit bottom left, and a navy **Next** button sits bottom right.
 
 ---
 
@@ -29,7 +30,7 @@ Browsers block sound until the learner taps once, so the story page's spoken ins
 
 | Step | Page | What the learner does |
 |---|---|---|
-| 1 | **Story** | Reads the passage, shown as two halves side by side, with read-aloud and word support |
+| 1 | **Story** | Reads the passage, shown as two halves side by side, with tap-to-hear and word meaning support |
 | 2 | **Questions** (split screen) | The story moves to a scrolling pane on the left; 4 questions appear one at a time on the right, each labelled with the skill it checks |
 | 3 | **Sum it up** (split screen) | Picks the sentence that best summarises the story, with the story still on the left |
 | 4 | **Think back** | Writes how the story connects to their own life (optional) |
@@ -44,7 +45,6 @@ Browsers block sound until the learner taps once, so the story page's spoken ins
 | Feature | How it works | Priority |
 |---|---|---|
 | Opens on the story | The app starts on the passage, split into two halves shown side by side as plain text (stacked on phones). | Must-have |
-| Read along | Press **Read aloud** and read out loud. Each word turns green when said correctly; skipped words get a red wavy line. **Pause** keeps the place, and earlier speech is never counted again after resuming. | Must-have |
 | Tap a word to hear it | Any word in the story is spoken when tapped. | Must-have |
 | Word meaning card | Words with a dashed underline open a small card on tap, attached to the word: meaning and a short example sentence. | Must-have |
 
@@ -53,20 +53,21 @@ Browsers block sound until the learner taps once, so the story page's spoken ins
 | Feature | How it works | Priority |
 |---|---|---|
 | Questions by skill | Four questions: find the fact, think and infer, word meaning, order of events. | Must-have |
-| Answer check on tap | Options are radio-style. Choosing one marks it right or wrong immediately; wrong options are greyed out. **Next** unlocks once the answer is right. | Must-have |
+| Answer check on tap | Options are radio-style. Choosing the right one turns it green. A wrong choice is not marked red: the option stays as it was and the help message appears below. **Next** unlocks once the answer is right. | Must-have |
+| Timer | Every question (and the summary) shows a round running timer at the top right. It stops and turns green when the question is answered correctly. The Finish page shows the time taken for each. | Must-have |
 | Split screen | Questions sit on the right and the story on the left. The story scrolls on its own, with ▲ ▼ buttons to move it up and down, and fades softly at the top or bottom edge while there is more text to scroll to. **Next** is at the bottom right. | Must-have |
-| Look back hint | After a wrong answer, **Show me where to look** highlights the sentence with the answer in the story pane and scrolls to it. | Must-have |
+| Step-by-step help on wrong answers | 1st wrong: **Try again.** 2nd wrong: **Check the paragraph.** The paragraph with the answer is highlighted and scrolled into view. 3rd wrong and after: **Check the exact lines.** The exact sentence is highlighted. Each message is also spoken. | Must-have |
 | Order of events | Tap four events in the order they happened; it checks itself when all four are tapped. | Good-to-have |
 | Best summary | Pick the summary that tells the whole story, not just details. | Good-to-have |
 | Reflection | One open question linking the story to the learner's life. | Good-to-have |
-| Stars and report | One star for each of the 4 questions and the summary answered right on the first try (5 in total), plus results by skill and read-aloud accuracy. | Good-to-have |
+| Stars and report | One star for each of the 4 questions and the summary answered right on the first try (5 in total), plus the result and time taken for each question. | Good-to-have |
 
 ### On every page
 
 | Feature | How it works | Priority |
 |---|---|---|
-| Voice-over | Every instruction, question, option and feedback line is spoken at normal speed. The speaker icon in the header turns it on or off. | Must-have |
-| Hear the question again | The small speaker next to each quiz and summary question replays it. Tapping it while it plays stops it. | Must-have |
+| Voice-over | Instructions and feedback are spoken at normal speed. Questions are not read out automatically. The speaker icon in the header turns it on or off. | Must-have |
+| Hear the question | The small speaker next to each quiz and summary question reads it out with its options. Tapping it while it plays stops it. | Must-have |
 | Text size | **A−** and **A+** in the header change all text in five steps (85%–150%). The setting is remembered. | Must-have |
 
 ### Planned for later
@@ -129,7 +130,7 @@ Four to six questions. Include at least one fact, one inference and one word-in-
 | `q` | The question |
 | `o` / `a` | Three options and the index of the right one (0, 1 or 2). Wrong options should be ones a real learner might pick |
 | `items` / `order` | For `seq`: four events, and their correct order as indexes |
-| `ref` / `quote` | Which paragraph holds the answer (0, 1, 2… counting through both halves) and the exact sentence to highlight for **Look back** |
+| `ref` / `quote` | Which paragraph holds the answer (0, 1, 2… counting through both halves) and the exact sentence to highlight for **Check the exact lines** |
 
 ### 4. Summary: `SUMMARY`
 
@@ -171,7 +172,5 @@ The pacing settings are at the top of `make_vo.py`: `PAUSE_LINE_MS`, `TARGET_WPM
 
 ## Known limits
 
-- **Read along** uses Chrome's speech recognition. It needs internet, and Chrome sends the audio to Google to turn it into text. It works for Indian English but may miss names or fast speech. The app allows up to three skipped words before it loses its place.
-- **On a phone**, the microphone needs an `https` address. The plain `localhost` link works only on the computer running the server.
 - **Voice quality** is limited to the Mac's built-in voices. Swapping in professionally recorded audio only needs files with the same names in `vo/` and a matching `manifest.json`.
 - **Progress** is not saved. Reloading the page starts the lesson again. Only text size and the voice-over on/off setting are remembered.
