@@ -246,11 +246,6 @@ body.splitmode main .col{padding-bottom:104px!important}
 /* bottom bar: step pills left, Next right */
 .bar{left:20px;right:20px;bottom:16px;background:linear-gradient(to top,var(--bg) 75%,transparent);border-radius:0 0 36px 36px}
 .bar .col{max-width:none;padding:16px 20px 16px!important;gap:12px}
-.steps{display:flex;align-items:center;gap:6px;background:var(--navy);border-radius:999px;padding:6px}
-.steps span{min-width:30px;height:30px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
-.steps span.done{color:#fff;background:rgba(255,255,255,.22)}
-.steps span.on{background:#fff;color:var(--navy);padding:0 14px 0 3px}
-.steps span.on i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px}
 .go{background:var(--navy);height:56px;border-radius:28px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-title);font-weight:700;box-shadow:0 8px 20px -10px rgba(22,29,79,.7)}
 .go:hover:not(:disabled){background:var(--navy-2)}
 .go:disabled{box-shadow:none}
@@ -260,7 +255,7 @@ body.splitmode main .col{padding-bottom:104px!important}
   .notch{padding:4px 28px 12px} .notch b{font-size:16px}
   body .top .col,body.story .top .col{padding-left:16px;padding-right:16px}
   .ptitle{padding:4px 16px 0!important} main .col,body.story main .col{padding:14px 16px 100px!important}
-  .card,.pane-r{padding:18px 18px 22px} .steps span:not(.on){display:none}
+  .card,.pane-r{padding:18px 18px 22px}
   .icon.back{width:48px;height:48px} .timer{width:64px;height:64px}
   .bar{left:8px;right:8px;bottom:8px}
   .split{grid-template-rows:auto}
@@ -287,7 +282,7 @@ body.splitmode main .col{padding-bottom:104px!important}
 <div class="col ptitle"><p class="eyebrow" id="eyebrow"></p><h1 id="ptitle"></h1></div>
 <main><div class="col" id="view"></div></main>
 </div>
-<div class="bar"><div class="col"><div class="steps" id="steps"></div><div class="spacer"></div><div id="bar"></div></div></div>
+<div class="bar"><div class="col"><div class="spacer"></div><div id="bar"></div></div></div>
 <div id="sheet"></div>
 <div id="pop" hidden role="dialog" aria-label="Word meaning"></div>
 
@@ -683,9 +678,8 @@ function render(keepMic){
     summary:["After reading","Sum it up"],reflect:["After reading","Think back"],done:["All done","Well done!"]}[step.id];
   $("eyebrow").textContent=PT[0]; $("ptitle").textContent=PT[1];
   $("nk").textContent=`Reading · ${ALLNW.length} words`; $("nt").textContent=P.title;
-  const SL=["Story","Questions","Sum it up","Think back","Finish"];
-  $("steps").innerHTML=SL.map((l,i)=>i===st.s?`<span class="on"><i>${i+1}</i>${l}</span>`:`<span class="${i<st.s?"done":""}">${i+1}</span>`).join("");
   $("tslot").innerHTML=timerHTML();
+  $("voBtn").hidden=step.id==="read";   // no speaker button on the story (front) page
   $("backBtn").style.visibility= st.s===0||step.id==="done"?"hidden":"visible";
   let p=st.s/(STEPS.length-1);
   if(step.id==="quiz") p=(st.s+(st.q+(st.qa[st.q]&&st.qa[st.q].correct?1:0))/QUESTIONS.length)/(STEPS.length-1);

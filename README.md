@@ -22,7 +22,7 @@ Browsers block sound until the learner taps once, so the story page's spoken ins
 
 ## Look
 
-Navy frame around a light grey page. A navy tab at the top centre shows the story title. A round navy back button sits top left. Text size, voice-over and a round timer sit top right. Each page has a small label line and a large title. Content sits in white cards, each starting with a navy label pill (PASSAGE, QUESTION, SUM IT UP, THINK BACK, RESULTS). Step pills sit bottom left, and a navy **Next** button sits bottom right.
+Navy frame around a light grey page. A navy tab at the top centre shows the story title. A round navy back button sits top left. Text size, voice-over and a round timer sit top right. Each page has a small label line and a large title. Content sits in white cards, each starting with a navy label pill (PASSAGE, QUESTION, SUM IT UP, THINK BACK, RESULTS). A navy **Next** button sits bottom right.
 
 ---
 
